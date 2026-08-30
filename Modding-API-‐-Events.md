@@ -52,6 +52,10 @@
     * `0` = Permanent flags
     * `1` = Temporary flags
     * `2` = Global flags
+* **Useful hacks**
+  * To always return false, run `*flag = -1`
+  * To always return true, run `*flag = 0x17A`
+    * This checks the checked flag to the waterfall cutscene flag that you get upon file init, which is generally always set no matter what with a file.
 
 ### Flag Set/Clear
 * **Function:** `recomp_on_flag_change(s16 *flag, u8 *target_state, u8 *flag_type)`
