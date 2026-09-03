@@ -12,6 +12,16 @@
 * **Versions:** `1.0.0+`
 * **Description:** Runs every frame before the game's logic has taken place for that frame.
 
+### On Map Load
+* **Function:** `recomp_on_map_load()`
+* **Versions:** `1.0.2+`
+* **Description:** Runs every map load, after the original map loading procedure function is complete.
+
+### On EEPROM Load
+* **Function:** `recomp_on_eeprom_load()`
+* **Versions:** `1.0.2+`
+* **Description:** Runs upon the EEPROM finishing loading.
+
 ---
 
 ## Asset Events
@@ -20,6 +30,11 @@
 * **Function:** `recomp_on_music_bin_load(s32 song, s32 bank, u8 *bin)`
 * **Versions:** `1.0.0+`
 * **Description:** Runs upon the vanilla binary file being loaded into the storage slot in RDRAM. To modify the binary file in storage, your hook into this event will need to modify `D_global_asm_8076BF38[]`, where the index is the value of `bank`. DK64 has 4 banks for songs/musical jingles, with decreasing sizes as the indexes go up.
+
+### Asset Load
+* **Function:** `recomp_on_asset_file_load_override(s32 tableIndex, s32 fileIndex, u8** outputFile, s32 *file_size)`
+* **Versions:** `1.0.2+`
+* **Description:** Runs upon any asset file request. The intention of this function is being able to override the loaded file with something else. Make sure that if you're overwriting a file that you also overwrite the file size pointer. This function does not run for 
 
 ---
 
